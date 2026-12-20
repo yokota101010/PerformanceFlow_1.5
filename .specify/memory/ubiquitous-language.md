@@ -77,8 +77,7 @@
 | `終了年月日` | `effectiveEndDate` | `string` | `YYYY-MM-DD` 形式（論理従属：次期間の開始前日、最終行は `9999-12-31`） |
 | `発生日` | `incurredDate` | `string` | `YYYY-MM-DD` 形式 |
 | `発生年月` | `incurredMonth` | `string` | `YYYY-MM-01` 形式（論理従属：`発生日` の属する月初日） |
-| `開始日` / `終了日`（案件） | `startDate` / `endDate` | `string` | `YYYY-MM-DD` 形式 |
-| `案件開始日` / `案件終了日`（案件明細） | `contractStartDate` / `contractEndDate` | `string` | `YYYY-MM-DD` 形式（`contractStartDate < contractEndDate`） |
+| `開始日` / `終了日`（案件・案件明細） | `startDate` / `endDate` | `string` | `YYYY-MM-DD` 形式（`startDate < endDate`。案件明細は親案件の期間内に包含されること） |
 | `会計年度` | `fiscalYear` | `string` | `YYYY-04-01` 形式（4月始まり年度開始日） |
 | `四半期区分` | `quarterCode` | `string` | `'1Q' \| '2Q' \| '3Q' \| '4Q'` |
 | `期区分` | `halfYearType` | `string` | `'上期' \| '下期'` |
@@ -91,7 +90,7 @@
 | `合計作業時間` | `totalWorkHours` | `number` | 時間（整数・論理従属） |
 | `契約単価` | `contractUnitPrice` | `number` | 円 / 人月（整数） |
 | `単価`（社員時間単価系） | `hourlyRate` | `number` | 円 / 時間（整数） |
-| `月単価`（要員月単価系） | `monthlyRate` | `number` | 円 / 人月（整数） |
+| `単価`（要員別月単価・月別要員月単価） | `monthlyRate` | `number` | 円 / 人月（整数。日本語物理名は `単価` だが社員時給 `hourlyRate` との混同防止のため `monthlyRate` を使用） |
 | `発注単価`（注文明細） | `orderUnitPrice` | `number` | 円 / 人月（整数・論理従属：適用月単価） |
 | `売上` | `revenue` | `number` | 円（整数・論理従属） |
 | `製造原価` | `manufacturingCost` | `number` | 円（整数・論理従属） |
@@ -108,7 +107,7 @@
 | :--- | :--- | :--- |
 | `Project` | `projectId`, `projectName` | — |
 | `Matter` | `projectId`, `matterId`, `matterName`, `startDate`, `endDate` | — |
-| `Contract` | `contractId`, `projectId`, `matterId`, `contractStartDate`, `contractEndDate`, `contractManMonths`, `contractUnitPrice` | `revenue`, `manufacturingCost`, `grossProfit`, `grossProfitMargin` |
+| `Contract` | `contractId`, `projectId`, `matterId`, `startDate`, `endDate`, `contractManMonths`, `contractUnitPrice` | `revenue`, `manufacturingCost`, `grossProfit`, `grossProfitMargin` |
 | `Order` | `orderId`, `contractId`, `partnerId`, `yearMonth` | `totalManMonths`, `totalOrderAmount` |
 | `OrderDetail` | `orderId`, `memberId`, `orderManMonths` | `orderUnitPrice`, `yearMonth`, `partnerId`, `orderAmount` |
 | `MonthlyEmployeeWorkHours` | `contractId`, `employeeId`, `yearMonth`, `workHours` | `hourlyRate`, `laborCost` |
@@ -136,9 +135,9 @@
 | `Matter` | `matterId` | `AK` + 3桁連番（`AKnnn`） | `AK001` | 正本定義域あり |
 | `Contract` | `contractId` | `CN` + 3桁連番（`CNnnn`） | `CN001` | 正本定義域あり |
 | `Order` | `orderId` | `ORD` + 3桁連番（`ORDnnn`） | `ORD001` | 正本定義域あり |
-| `Employee` | `employeeId` | `EMP` + 3桁連番（`EMPnnn`） | `EMP001` | Seed Data 慣例 |
-| `Partner` | `partnerId` | `BP` + 3桁連番（`BPnnn`） | `BP001` | Seed Data 慣例 |
-| `Member` | `memberId` | `MEM` + 3桁連番（`MEMnnn`） | `MEM001` | Seed Data 慣例 |
+| `Employee` | `employeeId` | `EMP` + 3桁連番（`EMPnnn`） | `EMP001` | 正本定義域あり |
+| `Partner` | `partnerId` | `BP` + 3桁連番（`BPnnn`） | `BP001` | 正本定義域あり |
+| `Member` | `memberId` | `MEM` + 3桁連番（`MEMnnn`） | `MEM001` | 正本定義域あり |
 
 ---
 

@@ -1,0 +1,222 @@
+:root {
+  --pf-bg: #f5f7fb;
+  --pf-surface: #ffffff;
+  --pf-border: #d8e0ec;
+  --pf-text: #1b2430;
+  --pf-text-muted: #5a6779;
+  --pf-primary: #1d4ed8;
+  --pf-primary-hover: #1e40af;
+  --pf-danger: #b91c1c;
+  --pf-danger-bg: #fef2f2;
+  --pf-danger-border: #fecaca;
+  --pf-warning: #92400e;
+  --pf-warning-bg: #fffbeb;
+  --pf-warning-border: #fde68a;
+  --pf-success: #166534;
+  --pf-success-bg: #f0fdf4;
+  --pf-success-border: #bbf7d0;
+  --pf-radius: 8px;
+  --pf-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif;
+  background-color: var(--pf-bg);
+  color: var(--pf-text);
+  line-height: 1.5;
+}
+
+.pf-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.pf-card {
+  background-color: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.pf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pf-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.pf-subtitle {
+  margin: 4px 0 0;
+  color: var(--pf-text-muted);
+  font-size: 0.9rem;
+}
+
+.pf-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.pf-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pf-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--pf-border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--pf-text);
+  background: var(--pf-surface);
+}
+
+.pf-input:focus {
+  outline: 2px solid var(--pf-primary);
+  outline-offset: 1px;
+}
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pf-btn-primary {
+  background-color: var(--pf-primary);
+  color: #ffffff;
+}
+
+.pf-btn-primary:hover:not(:disabled) {
+  background-color: var(--pf-primary-hover);
+}
+
+.pf-btn-secondary {
+  background-color: var(--pf-surface);
+  color: var(--pf-text);
+  border-color: var(--pf-border);
+}
+
+.pf-btn-secondary:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+.pf-btn-danger {
+  background-color: var(--pf-danger);
+  color: #ffffff;
+}
+
+.pf-btn-danger:hover:not(:disabled) {
+  background-color: #991b1b;
+}
+
+.pf-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pf-alert {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.pf-alert-error {
+  background-color: var(--pf-danger-bg);
+  border-color: var(--pf-danger-border);
+  color: var(--pf-danger);
+}
+
+.pf-alert-warning {
+  background-color: var(--pf-warning-bg);
+  border-color: var(--pf-warning-border);
+  color: var(--pf-warning);
+}
+
+.pf-alert-success {
+  background-color: var(--pf-success-bg);
+  border-color: var(--pf-success-border);
+  color: var(--pf-success);
+}
+
+.pf-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pf-table th,
+.pf-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--pf-border);
+  vertical-align: middle;
+}
+
+.pf-table th {
+  font-size: 0.85rem;
+  color: var(--pf-text-muted);
+  background-color: #f8fafc;
+}
+
+.pf-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pf-empty {
+  text-align: center;
+  color: var(--pf-text-muted);
+  padding: 28px 12px;
+}
+
+.pf-confirm-box {
+  background-color: var(--pf-warning-bg);
+  border: 1px solid var(--pf-warning-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pf-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}

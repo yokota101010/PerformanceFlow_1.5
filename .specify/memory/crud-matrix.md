@@ -173,6 +173,10 @@ flowchart LR
 | `月別社員工数サマリ.合計作業時間 < 180` | `S12`, `S16` | `MonthlyEmployeeWorkHours`（同一社員×年月） | `MonthlyEmployeeWorkHours.validateMonthlyLimit(...)` または `EmployeeWorkSummaryDomainService` |
 | `月別要員工数サマリ.合計工数 < 1.1` | `S11`, `S17` | `Order`, `OrderDetail`（同一要員×年月） | `OrderDetail.validateMonthlyEffortLimit(...)` または `MemberEffortSummaryDomainService` |
 | `案件明細.粗利率 > 0.05` | `S09`（および原価入力時の確認） | `Contract` ＋ 原価系一次データ群 | `Contract.validateGrossProfitMargin(manufacturingCost)` |
+| `案件明細` の期間包含（`案件.開始日 ≦ 案件明細.開始日` かつ `案件明細.終了日 ≦ 案件.終了日`） | `S09`, `S08` | `Matter`, `Contract` | `Contract.validateWithinMatterPeriod(matter)` / `Matter.validateCoversContracts(contracts)` |
+| `注文明細` の所属会社一致（`要員.所属会社ID = 発注.発注先ID`）および `発注工数` 範囲（0〜1・小数1桁） | `S11` | `Order`, `Member`, `OrderDetail` | `OrderDetail.validateMemberPartner(member, order)` |
+| `その他経費.発生日` の契約期間内制約（`案件明細.開始日 ≦ 発生日 ≦ 案件明細.終了日`） | `S13` | `Contract`, `OtherExpense` | `OtherExpense.validateWithinContractPeriod(contract)` |
+| `月別案件明細原価.年月` の契約期間月制約（`案件明細.開始日`の月 ≦ `年月` ≦ `案件明細.終了日`の月） | `S10`, `S12`, `S18` | `Contract`, `Order`, `MonthlyEmployeeWorkHours` | `ContractCostPeriodDomainService`（または各エンティティの期間月検証メソッド） |
 | 単価履歴の有効期間解決（`effectiveStartMonth`, `effectiveEndDate`, 適用単価） | `S06`, `S07`, `S11`, `S12`, `S14`, `S15`, `S18`, `S19` | `EmployeeHourlyRate` / `MemberMonthlyRate` | `EffectiveRateDomainService`（または各単価履歴エンティティの静的解決メソッド） |
 | 月別案件明細原価・会計年度・四半期区分の算出 | `S18`, `S19`, `S09` | `Order`, `OrderDetail`, `MonthlyEmployeeWorkHours`, `OtherExpense`, 単価履歴 | `ContractCostCalculationDomainService` |
 | 四半期別案件明細業績（進行基準売上・粗利・粗利率）の算出 | `S19`, `S09` | `Contract`, `MonthlyContractCost`（算出結果） | `ContractPerformanceDomainService` |

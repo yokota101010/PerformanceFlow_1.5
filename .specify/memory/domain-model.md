@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > この仕様書は DB Architect (Schema Designer) から自動出力されました。
-> 出力日時: 2026/12/19 18:17:54
+> 出力日時: 2026/12/20 20:26:55
 
 ## 1. ドメイン集約 (Domain Aggregates)
 
@@ -88,8 +88,8 @@
 | `契約ID` | `VARCHAR(255)` | ✅ |  |  | 独立 | CNnnn（nは自然数） |  |  |
 | `プロジェクトID` | `VARCHAR(255)` |  | ✅ (`案件.プロジェクトID`) |  | 独立 |  |  |  |
 | `案件ID` | `VARCHAR(255)` |  | ✅ (`案件.案件ID`) |  | 独立 |  |  |  |
-| `案件開始日` | `DATE` |  |  |  | 独立 |  |  |  |
-| `案件終了日` | `DATE` |  |  |  | 独立 |  |  | `案件開始日` ＜ `案件終了日` |
+| `開始日` | `DATE` |  |  |  | 独立 |  |  | - `プロジェクトID` と `案件ID` で紐づく `案件` テーブルの `開始日` ≦ `開始日` |
+| `終了日` | `DATE` |  |  |  | 独立 |  |  | - `プロジェクトID` と `案件ID` で紐づく `案件` テーブルの `終了日` ≧ `終了日`<br />- `開始日` ＜ `終了日` |
 | `契約工数` | `DECIMAL` |  |  |  | 独立 |  |  |  |
 | `契約単価` | `INT` |  |  |  | 独立 |  |  |  |
 | `売上` | `INT` |  |  |  | 論理従属 |  | ``契約工数` × `契約単価` を設定。` |  |
@@ -99,7 +99,7 @@
 
 #### AI検証用テストデータ (Seed Data)
 
-| 契約ID | プロジェクトID | 案件ID | 案件開始日 | 案件終了日 | 契約工数 | 契約単価 | 売上 | 製造原価 | 粗利 | 粗利率 |
+| 契約ID | プロジェクトID | 案件ID | 開始日 | 終了日 | 契約工数 | 契約単価 | 売上 | 製造原価 | 粗利 | 粗利率 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CN001 | PJ001 | AK001 | 2026-08-15 | 2026-09-30 | 10.0 | 1500000 | 15000000 | 10300000 | 4700000 | 0.31 |
 | CN002 | PJ001 | AK001 | 2026-10-01 | 2026-11-15 | 10.0 | 1500000 | 15000000 | 10950000 | 4050000 | 0.27 |
@@ -136,7 +136,7 @@
 | `案件ID` | `VARCHAR(255)` | ✅ |  |  | 独立 | AKnnn（nは自然数） |  |
 | `案件名` | `VARCHAR(255)` |  |  |  | 独立 |  |  |
 | `開始日` | `DATE` |  |  |  | 独立 |  |  |
-| `終了日` | `DATE` |  |  |  | 独立 |  |  |
+| `終了日` | `DATE` |  |  |  | 独立 |  | `開始日` ＜ `終了日` |
 
 #### AI検証用テストデータ (Seed Data)
 
@@ -212,7 +212,7 @@
 
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `社員ID` | `VARCHAR(255)` | ✅ |  |  | 独立 |  |  |
+| `社員ID` | `VARCHAR(255)` | ✅ |  |  | 独立 | EMPnnn（nは自然数） |  |
 | `社員名` | `VARCHAR(255)` |  |  |  | 独立 |  |  |
 
 #### AI検証用テストデータ (Seed Data)
@@ -257,7 +257,7 @@
 
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `発注先ID` | `VARCHAR(255)` | ✅ |  |  | 独立 |  |  |
+| `発注先ID` | `VARCHAR(255)` | ✅ |  |  | 独立 | BPnnn（nは自然数） |  |
 | `発注先名` | `VARCHAR(255)` |  |  | ✅ (UQ1) | 独立 |  |  |
 
 #### AI検証用テストデータ (Seed Data)
@@ -276,7 +276,7 @@
 
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `要員ID` | `VARCHAR(255)` | ✅ |  |  | 独立 |  |  |
+| `要員ID` | `VARCHAR(255)` | ✅ |  |  | 独立 | MEMnnn（nは自然数） |  |
 | `所属会社ID` | `VARCHAR(255)` |  | ✅ (`発注先.発注先ID`) |  | 独立 |  |  |
 | `氏名` | `VARCHAR(255)` |  |  |  | 独立 |  |  |
 
@@ -337,10 +337,10 @@
 
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 導出式 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :--- |
-| `注文ID` | `VARCHAR(255)` | ✅ | ✅ (`発注.注文ID`) |  | 独立 | ORDnnn（nnnは自然数） |  |  |
-| `要員ID` | `VARCHAR(255)` | ✅ | ✅ (`月別要員工数サマリ.要員ID`), ✅ (`要員.要員ID`), ✅ (`月別要員月単価.要員ID`) |  | 独立 |  |  |  |
-| `発注工数` | `DECIMAL` |  |  |  | 独立 |  |  |  |
-| `発注単価` | `INT` |  |  |  | 論理従属 |  | ``要員ID` と `年月` のセットで紐づく `月別要員月単価` テーブルの `月単価` を設定。` |  |
+| `注文ID` | `VARCHAR(255)` | ✅ | ✅ (`発注.注文ID`) |  | 独立 |  |  |  |
+| `要員ID` | `VARCHAR(255)` | ✅ | ✅ (`月別要員工数サマリ.要員ID`), ✅ (`要員.要員ID`), ✅ (`月別要員月単価.要員ID`) |  | 独立 |  |  | `要員ID` で紐づく `要員` テーブルの `所属会社ID` = `発注先ID` |
+| `発注工数` | `DECIMAL` |  |  |  | 独立 | - 0以上1以下<br />- 小数点以下1桁 |  |  |
+| `発注単価` | `INT` |  |  |  | 論理従属 |  | ``要員ID` と `年月` のセットで紐づく `月別要員月単価` テーブルの `単価` を設定。` |  |
 | `年月` | `DATE` |  | ✅ (`月別要員工数サマリ.年月`), ✅ (`月別要員月単価.年月`) |  | 論理従属 |  | ``注文ID` で紐づく `発注` の `年月` を設定。` |  |
 | `発注先ID` | `VARCHAR(255)` |  | ✅ (`発注先.発注先ID`) |  | 論理従属 |  | ``注文ID` で紐づく `発注` テーブルの `発注先ID` を設定。` |  |
 | `発注額` | `INT` |  |  |  | 論理従属 |  | ``発注工数` × `発注単価` を設定。` |  |
@@ -380,7 +380,7 @@
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 導出式 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :--- |
 | `契約ID` | `VARCHAR(255)` | ✅ | ✅ (`月別案件明細原価.契約ID`) |  | 独立 |  |  |  |
-| `発生日` | `DATE` | ✅ |  |  | 独立 |  |  |  |
+| `発生日` | `DATE` | ✅ |  |  | 独立 |  |  | - `契約ID` で紐づく `案件明細` テーブルの `開始日` ≦ `発生日`<br />- `契約ID` で紐づく `案件明細` テーブルの `終了日` ≧ `発生日` |
 | `行No` | `INT` | ✅ |  |  | 独立 |  |  |  |
 | `発生年月` | `DATE` |  | ✅ (`月別案件明細原価.年月`) |  | 論理従属 |  | `- `発生日` の属する年月を YYYY-MM-01形式 で設定。` |  |
 | `金額` | `INT` |  |  |  | 独立 |  |  |  |
@@ -428,7 +428,7 @@
 
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 導出式 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :--- |
-| `社員ID` | `VARCHAR(255)` | ✅ | ✅ (`社員.社員ID`), ✅ (`社員時間単価.社員ID`), ✅ (`社員.社員ID`) |  | 独立 |  |  |  |
+| `社員ID` | `VARCHAR(255)` | ✅ | ✅ (`社員.社員ID`), ✅ (`社員時間単価.社員ID`) |  | 独立 |  |  |  |
 | `年月` | `DATE` | ✅ |  |  | 独立 | YYYY-MM-01形式 |  |  |
 | `有効化開始年月` | `DATE` |  | ✅ (`社員時間単価.開始年月`) |  | 論理従属 |  | `1. `社員ID` で `社員時間単価` テーブルを検索する。<br />2. ヒットしたレコードの内、 当該レコードの `年月` が `社員時間単価.開始年月` と `社員時間単価.終了年月日` の期間に含まれるレコードを特定する。<br />3. 特定したレコードの `社員時間単価.開始年月` を設定する。` |  |
 | `単価` | `INT` |  |  |  | 論理従属 |  | `紐づく `社員時間単価` テーブルのレコードの `単価` を設定する。` |  |
@@ -458,11 +458,11 @@
 | `要員ID` | `VARCHAR(255)` | ✅ | ✅ (`要員.要員ID`) |  | 独立 |  |  |  |
 | `開始年月` | `DATE` | ✅ |  |  | 独立 | YYYY-MM-01形式 |  |  |
 | `終了年月日` | `DATE` |  |  |  | 論理従属 |  | `同一の `要員ID` のグループ内において、 `開始年月` の昇順でソートした上で、以下のルールで各行の `終了年月日` を設定する。<br />1. 直後に別の期間が続く場合<br />   - 当該行の直後の行の `開始年月` の前日を設定する。<br />2. 直後に該当する行が無い場合（最終行の場合）<br />   - `9999-12-31` を設定する。` |  |
-| `月単価` | `INT` |  |  |  | 独立 |  |  |  |
+| `単価` | `INT` |  |  |  | 独立 |  |  |  |
 
 #### AI検証用テストデータ (Seed Data)
 
-| 要員ID | 開始年月 | 終了年月日 | 月単価 |
+| 要員ID | 開始年月 | 終了年月日 | 単価 |
 | --- | --- | --- | --- |
 | MEM001 | 2026-04-01 | 2026-09-30 | 1000000 |
 | MEM001 | 2026-10-01 | 9999-12-31 | 1050000 |
@@ -487,11 +487,11 @@
 | `要員ID` | `VARCHAR(255)` | ✅ | ✅ (`要員別月単価.要員ID`), ✅ (`要員.要員ID`) |  | 独立 |  |  |  |
 | `年月` | `DATE` | ✅ |  |  | 独立 | YYYY-MM-01形式 |  |  |
 | `有効化開始年月` | `DATE` |  | ✅ (`要員別月単価.開始年月`) |  | 論理従属 |  | `1. `要員ID` で `要員別月単価` テーブルを検索する。<br />2. ヒットしたレコードの内、 当該レコードの `年月` が `要員別月単価.開始年月` と `要員別月単価.終了年月日` の期間に含まれるレコードを特定する。<br />3. 特定したレコードの `要員別月単価.開始年月` を設定する。` |  |
-| `月単価` | `INT` |  |  |  | 論理従属 |  | `紐づく `要員別月単価` テーブルのレコードの `月単価` を設定する。` |  |
+| `単価` | `INT` |  |  |  | 論理従属 |  | `紐づく `要員別月単価` テーブルのレコードの `単価` を設定する。` |  |
 
 #### AI検証用テストデータ (Seed Data)
 
-| 要員ID | 年月 | 有効化開始年月 | 月単価 |
+| 要員ID | 年月 | 有効化開始年月 | 単価 |
 | --- | --- | --- | --- |
 | MEM001 | 2026-08-01 | 2026-04-01 | 1000000 |
 | MEM002 | 2026-08-01 | 2026-04-01 | 1000000 |
@@ -524,9 +524,9 @@
 | カラム名 (物理) | データ型 | PK | FK | UQ | 属性区分 | 定義域 | 導出式 | 相関制約 |
 | :--- | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :--- |
 | `契約ID` | `VARCHAR(255)` | ✅ | ✅ (`四半期別案件明細業績.契約ID`) |  | 独立 |  |  |  |
-| `年月` | `DATE` | ✅ |  |  | 独立 | YYYY-MM-01形式 |  |  |
-| `製造原価` | `INT` |  |  |  | 論理従属 |  | `下記3項目の合計を設定。<br />- `契約ID` と `年月` のセットで紐づく `発注` の `合計発注額` の合計。<br />- `契約ID` と `年月` のセットで紐づく `月別案件社員工数` の `加工費` の合計。<br />- `契約ID` と `年月` のセットで紐づく `その他経費` の合計。` |  |
-| `会計年度` | `DATE` |  | ✅ (`四半期別案件明細業績.会計年度`) |  | 論理従属 |  | `- `年月` の月部分が1〜3月の場合、 `年月` の年部分から1を引いた値を設定。<br />- `年月` の月部分が4〜12月の場合、 `年月` の年部分を設定。` |  |
+| `年月` | `DATE` | ✅ |  |  | 独立 | YYYY-MM-01形式 |  | - `契約ID` で紐づく `案件明細` テーブルの `開始日` が属する月 ≦ `年月`<br />- `契約ID` で紐づく `案件明細` テーブルの `終了日` が属する月 ≧ `年月` |
+| `製造原価` | `INT` |  |  |  | 論理従属 |  | `下記3項目の合計を設定。<br />- `契約ID` と `年月` のセットで紐づく `発注` の `合計発注額` の合計。<br />- `契約ID` と `年月` のセットで紐づく `月別案件社員工数` の `加工費` の合計。<br />- `契約ID` と `発生年月` のセットで紐づく `その他経費` の `金額` の合計。` |  |
+| `会計年度` | `DATE` |  | ✅ (`四半期別案件明細業績.会計年度`) |  | 論理従属 |  | `- `年月` の月部分が1〜3月の場合、 `年月` の年部分から1を引いた値を `会計年` とする。<br />- `年月` の月部分が4〜12月の場合、 `年月` の年部分を `会計年` とする。<br />- `会計年` を使用して、YYYY-04-01形式で値を設定する。` |  |
 | `四半期区分` | `VARCHAR(255)` |  | ✅ (`四半期区分.四半期区分`), ✅ (`四半期別案件明細業績.四半期区分`) |  | 論理従属 |  | ``年月` の月部分について、<br />- 4〜6月の場合、 `1Q` を設定。<br />- 7〜9月の場合、 `2Q` を設定。<br />- 10〜12月の場合、 `3Q` を設定。<br />- 1〜3月の場合、 `4Q` を設定。` |  |
 
 #### AI検証用テストデータ (Seed Data)
@@ -587,7 +587,7 @@
 | --- | --- | --- |
 | 1Q | 上期 | `YYYY` 年4月 ～ `YYYY` 年6月 |
 | 2Q | 上期 | `YYYY` 年7月 ～ `YYYY` 年9月 |
-| 3Q | 下期 | `YYYY` 年10月 ～ `YYYY`年12月 |
+| 3Q | 下期 | `YYYY` 年10月 ～ `YYYY` 年12月 |
 | 4Q | 下期 | `YYYY+1` 年1月 ～ `YYYY+1` 年3月 |
 
 ---
@@ -651,18 +651,7 @@ SCHEMA_DESIGNER_METADATA_START
         },
         {
           "id": "col_1784066338066",
-          "name": "案件開始日",
-          "type": "DATE",
-          "isPk": false,
-          "isUnique": false,
-          "isFk": false,
-          "attributeType": "independent",
-          "derivation": "",
-          "isVisible": true
-        },
-        {
-          "id": "col_1784066350695",
-          "name": "案件終了日",
+          "name": "開始日",
           "type": "DATE",
           "isPk": false,
           "isUnique": false,
@@ -670,7 +659,21 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "constraint": "`案件開始日` ＜ `案件終了日`"
+          "valueDomain": "",
+          "constraint": "- `プロジェクトID` と `案件ID` で紐づく `案件` テーブルの `開始日` ≦ `開始日`"
+        },
+        {
+          "id": "col_1784066350695",
+          "name": "終了日",
+          "type": "DATE",
+          "isPk": false,
+          "isUnique": false,
+          "isFk": false,
+          "attributeType": "independent",
+          "derivation": "",
+          "isVisible": true,
+          "constraint": "- `プロジェクトID` と `案件ID` で紐づく `案件` テーブルの `終了日` ≧ `終了日`\n- `開始日` ＜ `終了日`",
+          "valueDomain": ""
         },
         {
           "id": "col_1784066357349",
@@ -681,8 +684,7 @@ SCHEMA_DESIGNER_METADATA_START
           "isFk": false,
           "attributeType": "independent",
           "derivation": "",
-          "isVisible": true,
-          "description": "単位は人月。"
+          "isVisible": true
         },
         {
           "id": "col_1784066362763",
@@ -785,8 +787,7 @@ SCHEMA_DESIGNER_METADATA_START
           "col_1784320364977": "0.21"
         }
       ],
-      "uniqueKeys": [],
-      "description": ""
+      "uniqueKeys": []
     },
     {
       "id": "table_1784066570927",
@@ -806,7 +807,6 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "形式：PJnnn\n- PJ は固定文字列\n- nnn は001から始まる連番",
           "valueDomain": "PJnnn（nは自然数）"
         },
         {
@@ -818,8 +818,7 @@ SCHEMA_DESIGNER_METADATA_START
           "isFk": false,
           "attributeType": "independent",
           "derivation": "",
-          "isVisible": true,
-          "description": "プロジェクト名の重複は禁止。"
+          "isVisible": true
         }
       ],
       "rows": [
@@ -862,7 +861,6 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "",
           "reference": {
             "tableId": "table_1784066570927",
             "columnId": "col_1784066570927"
@@ -911,7 +909,8 @@ SCHEMA_DESIGNER_METADATA_START
           "isFk": false,
           "attributeType": "independent",
           "derivation": "",
-          "isVisible": true
+          "isVisible": true,
+          "constraint": "`開始日` ＜ `終了日`"
         }
       ],
       "rows": [
@@ -999,8 +998,8 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "- YYYY-MM-01形式。\n- `契約ID` で紐づく `案件作業明細` の `開始日` から `終了日` までの期間と重なる期間があること。",
-          "valueDomain": ""
+          "valueDomain": "",
+          "constraint": ""
         },
         {
           "id": "col_1784071520281",
@@ -1161,8 +1160,7 @@ SCHEMA_DESIGNER_METADATA_START
           "reference": {
             "tableId": "table_1784072183956",
             "columnId": "col_1784072234096"
-          },
-          "description": "YYYY-MM-01形式。"
+          }
         },
         {
           "id": "col_1784071808483",
@@ -1174,7 +1172,7 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "- 基本的に1人月は160時間。\n- 0以上200以下の値を取る。"
+          "valueDomain": ""
         },
         {
           "id": "col_1785013506250",
@@ -1292,7 +1290,7 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "形式：EMPnnn\n- EMP は固定文字列\n- nnn は001から始まる連番"
+          "valueDomain": "EMPnnn（nは自然数）"
         },
         {
           "id": "col_1784072144740",
@@ -1353,7 +1351,6 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "YYYY-MM-01形式。",
           "valueDomain": "YYYY-MM-01形式"
         },
         {
@@ -1366,7 +1363,6 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "logical_dependent",
           "derivation": "`社員ID` と `年月` で紐づく `月別案件社員工数` テーブルの `作業時間` の合計を設定。",
           "isVisible": true,
-          "description": "1人月は160時間。\n0以上200以下の値を設定。",
           "constraint": "`合計作業時間` ＜ 180"
         }
       ],
@@ -1439,7 +1435,7 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "形式：BPnnn\n- BP は固定文字列\n- nnn は001から始まる連番"
+          "valueDomain": "BPnnn（nは自然数）"
         },
         {
           "id": "col_1784072649625",
@@ -1492,7 +1488,7 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "形式：MEMnnn\n- MEM は固定文字列\n- nnn は001から始まる連番"
+          "valueDomain": "MEMnnn（nは自然数）"
         },
         {
           "id": "col_1784072688154",
@@ -1588,7 +1584,6 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "YYYY-MM-01形式。",
           "valueDomain": "YYYY-MM-01形式"
         },
         {
@@ -1750,7 +1745,7 @@ SCHEMA_DESIGNER_METADATA_START
             "tableId": "table_1784071225178",
             "columnId": "col_1784071225178"
           },
-          "valueDomain": "ORDnnn（nnnは自然数）"
+          "valueDomain": ""
         },
         {
           "id": "col_1784119102944",
@@ -1766,7 +1761,7 @@ SCHEMA_DESIGNER_METADATA_START
             "tableId": "table_1784072777767",
             "columnId": "col_1784072833568"
           },
-          "description": "下記2項目の値が等しい必要がある。\n- `要員ID` で紐づく `要員` テーブルのレコードの `所属会社ID`\n- `注文ID` で紐づく `発注` テーブルのレコードの `発注先ID`"
+          "constraint": "`要員ID` で紐づく `要員` テーブルの `所属会社ID` = `発注先ID`"
         },
         {
           "id": "col_1784155687527",
@@ -1778,7 +1773,7 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "- 単位は人月。\n- 0以上1以下の値を取る。\n- 小数点以下の桁数は1桁。"
+          "valueDomain": "- 0以上1以下\n- 小数点以下1桁"
         },
         {
           "id": "col_1784155687999",
@@ -1788,7 +1783,7 @@ SCHEMA_DESIGNER_METADATA_START
           "isUnique": false,
           "isFk": false,
           "attributeType": "logical_dependent",
-          "derivation": "`要員ID` と `年月` のセットで紐づく `月別要員月単価` テーブルの `月単価` を設定。",
+          "derivation": "`要員ID` と `年月` のセットで紐づく `月別要員月単価` テーブルの `単価` を設定。",
           "isVisible": true
         },
         {
@@ -2070,7 +2065,9 @@ SCHEMA_DESIGNER_METADATA_START
           "isFk": false,
           "attributeType": "independent",
           "derivation": "",
-          "isVisible": true
+          "isVisible": true,
+          "valueDomain": "",
+          "constraint": "- `契約ID` で紐づく `案件明細` テーブルの `開始日` ≦ `発生日`\n- `契約ID` で紐づく `案件明細` テーブルの `終了日` ≧ `発生日`"
         },
         {
           "id": "col_1792929373262",
@@ -2216,8 +2213,7 @@ SCHEMA_DESIGNER_METADATA_START
           "isFk": false,
           "attributeType": "independent",
           "derivation": "",
-          "isVisible": true,
-          "description": "時間単価"
+          "isVisible": true
         }
       ],
       "rows": [
@@ -2408,15 +2404,14 @@ SCHEMA_DESIGNER_METADATA_START
         },
         {
           "id": "col_1784935963038",
-          "name": "月単価",
+          "name": "単価",
           "type": "INT",
           "isPk": false,
           "isUnique": false,
           "isFk": false,
           "attributeType": "independent",
           "derivation": "",
-          "isVisible": true,
-          "description": "月単価"
+          "isVisible": true
         }
       ],
       "rows": [
@@ -2533,18 +2528,17 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "logical_dependent",
           "derivation": "1. `要員ID` で `要員別月単価` テーブルを検索する。\n2. ヒットしたレコードの内、 当該レコードの `年月` が `要員別月単価.開始年月` と `要員別月単価.終了年月日` の期間に含まれるレコードを特定する。\n3. 特定したレコードの `要員別月単価.開始年月` を設定する。",
           "isVisible": true,
-          "description": "",
           "valueDomain": ""
         },
         {
           "id": "col_1784936126561",
-          "name": "月単価",
+          "name": "単価",
           "type": "INT",
           "isPk": false,
           "isUnique": false,
           "isFk": false,
           "attributeType": "logical_dependent",
-          "derivation": "紐づく `要員別月単価` テーブルのレコードの `月単価` を設定する。",
+          "derivation": "紐づく `要員別月単価` テーブルのレコードの `単価` を設定する。",
           "isVisible": true,
           "valueDomain": ""
         }
@@ -2721,7 +2715,8 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "valueDomain": "YYYY-MM-01形式"
+          "valueDomain": "YYYY-MM-01形式",
+          "constraint": "- `契約ID` で紐づく `案件明細` テーブルの `開始日` が属する月 ≦ `年月`\n- `契約ID` で紐づく `案件明細` テーブルの `終了日` が属する月 ≧ `年月`"
         },
         {
           "id": "col_1784937487652",
@@ -2731,7 +2726,7 @@ SCHEMA_DESIGNER_METADATA_START
           "isUnique": false,
           "isFk": false,
           "attributeType": "logical_dependent",
-          "derivation": "下記3項目の合計を設定。\n- `契約ID` と `年月` のセットで紐づく `発注` の `合計発注額` の合計。\n- `契約ID` と `年月` のセットで紐づく `月別案件社員工数` の `加工費` の合計。\n- `契約ID` と `年月` のセットで紐づく `その他経費` の合計。",
+          "derivation": "下記3項目の合計を設定。\n- `契約ID` と `年月` のセットで紐づく `発注` の `合計発注額` の合計。\n- `契約ID` と `年月` のセットで紐づく `月別案件社員工数` の `加工費` の合計。\n- `契約ID` と `発生年月` のセットで紐づく `その他経費` の `金額` の合計。",
           "isVisible": true
         },
         {
@@ -2742,7 +2737,7 @@ SCHEMA_DESIGNER_METADATA_START
           "isUnique": false,
           "isFk": true,
           "attributeType": "logical_dependent",
-          "derivation": "- `年月` の月部分が1〜3月の場合、 `年月` の年部分から1を引いた値を設定。\n- `年月` の月部分が4〜12月の場合、 `年月` の年部分を設定。",
+          "derivation": "- `年月` の月部分が1〜3月の場合、 `年月` の年部分から1を引いた値を `会計年` とする。\n- `年月` の月部分が4〜12月の場合、 `年月` の年部分を `会計年` とする。\n- `会計年` を使用して、YYYY-04-01形式で値を設定する。",
           "isVisible": true,
           "valueDomain": ""
         },
@@ -2854,7 +2849,6 @@ SCHEMA_DESIGNER_METADATA_START
           "attributeType": "independent",
           "derivation": "",
           "isVisible": true,
-          "description": "YYYY-04-01形式",
           "valueDomain": "YYYY-04-01形式"
         },
         {
@@ -3015,7 +3009,7 @@ SCHEMA_DESIGNER_METADATA_START
           "id": "row_ai_1797285873281_07m62",
           "col_1784938528466": "3Q",
           "col_1785018441236": "下期",
-          "col_1785018496162": "`YYYY` 年10月 ～ `YYYY`年12月"
+          "col_1785018496162": "`YYYY` 年10月 ～ `YYYY` 年12月"
         },
         {
           "id": "row_ai_1797285873281_x1hb8",
@@ -3284,18 +3278,6 @@ SCHEMA_DESIGNER_METADATA_START
         {
           "parentColId": "col_1784918989010",
           "childColId": "col_1784920539467"
-        }
-      ]
-    },
-    {
-      "id": "rel_table_1784072120643_table_1784919720920_col_1784919720920",
-      "from": "table_1784072120643",
-      "to": "table_1784919720920",
-      "type": "identifying",
-      "mappings": [
-        {
-          "parentColId": "col_1784072120643",
-          "childColId": "col_1784919720920"
         }
       ]
     },
@@ -3591,7 +3573,7 @@ SCHEMA_DESIGNER_METADATA_START
     "table_1784938031808"
   ],
   "version": "1.3",
-  "exportedAt": "2026-12-19T09:17:54.145Z"
+  "exportedAt": "2026-12-20T11:26:55.218Z"
 }
 SCHEMA_DESIGNER_METADATA_END
 -->
