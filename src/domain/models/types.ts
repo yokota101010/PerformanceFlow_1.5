@@ -14,3 +14,21 @@ export interface MatterProps {
   readonly startDate: string;
   readonly endDate: string;
 }
+
+export interface EmployeeProps {
+  readonly employeeId: string;
+  readonly employeeName: string;
+}
+
+export interface EmployeeHourlyRateProps {
+  readonly employeeId: string;
+  readonly startMonth: string;
+  readonly hourlyRate: number;
+}
+
+export interface MonthlyEmployeeWorkHoursProps {
+  readonly contractId: string;
+  readonly employeeId: string;
+  readonly yearMonth: string;
+  readonly workHours: number;
+}

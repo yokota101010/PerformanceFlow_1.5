@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { ProjectForm } from './infrastructure/ui/ProjectForm';
+import { AppShell } from './infrastructure/ui/AppShell';
 
 /**
  * 開発モード（npm run dev）時のみ Dev Portal を読み込み、
@@ -19,5 +19,5 @@ export function App() {
     );
   }
 
-  return <ProjectForm />;
+  return <AppShell />;
 }

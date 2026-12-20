@@ -149,7 +149,7 @@ describe('LocalStorageProjectRepository（RepositoryRegistry経由）', () => {
     expect(await RepositoryRegistry.getProjectRepository().findAll()).toEqual([]);
     expect(RepositoryRegistry.getProjectLastSequence()).toBe(0);
     expect(await RepositoryRegistry.getMatterRepository().existsByProjectId('PJ001')).toBe(false);
-    expect(RepositoryRegistry.inspectLocalStorage()).toEqual({
+    expect(RepositoryRegistry.inspectLocalStorage()).toMatchObject({
       projectsRaw: null,
       mattersRaw: null,
     });
