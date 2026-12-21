@@ -2,25 +2,37 @@ import type {
   EmployeeHourlyRateProps,
   EmployeeProps,
   MatterProps,
+  MemberProps,
   MonthlyEmployeeWorkHoursProps,
+  OrderProps,
+  PartnerProps,
   ProjectProps,
 } from '../../domain/models';
 import type {
   EmployeeHourlyRateRepository,
   EmployeeRepository,
   MatterRepository,
+  MemberRepository,
   MonthlyEmployeeWorkHoursRepository,
+  OrderRepository,
+  PartnerRepository,
   ProjectRepository,
 } from '../../domain/repositories';
 import { InMemoryEmployeeHourlyRateRepository } from './InMemoryEmployeeHourlyRateRepository';
 import { InMemoryEmployeeRepository } from './InMemoryEmployeeRepository';
 import { InMemoryMatterRepository } from './InMemoryMatterRepository';
+import { InMemoryMemberRepository } from './InMemoryMemberRepository';
 import { InMemoryMonthlyEmployeeWorkHoursRepository } from './InMemoryMonthlyEmployeeWorkHoursRepository';
+import { InMemoryOrderRepository } from './InMemoryOrderRepository';
+import { InMemoryPartnerRepository } from './InMemoryPartnerRepository';
 import { InMemoryProjectRepository } from './InMemoryProjectRepository';
 import { LocalStorageEmployeeHourlyRateRepository } from './LocalStorageEmployeeHourlyRateRepository';
 import { LocalStorageEmployeeRepository } from './LocalStorageEmployeeRepository';
 import { LocalStorageMatterRepository } from './LocalStorageMatterRepository';
+import { LocalStorageMemberRepository } from './LocalStorageMemberRepository';
 import { LocalStorageMonthlyEmployeeWorkHoursRepository } from './LocalStorageMonthlyEmployeeWorkHoursRepository';
+import { LocalStorageOrderRepository } from './LocalStorageOrderRepository';
+import { LocalStoragePartnerRepository } from './LocalStoragePartnerRepository';
 import { LocalStorageProjectRepository } from './LocalStorageProjectRepository';
 import { INITIAL_STORAGE_STATUS } from './StorageStatus';
 import type { StorageStatus } from './StorageStatus';
@@ -33,6 +45,9 @@ export interface LocalStorageSnapshot {
   readonly employeesRaw: string | null;
   readonly employeeHourlyRatesRaw: string | null;
   readonly monthlyEmployeeWorkHoursRaw: string | null;
+  readonly partnersRaw: string | null;
+  readonly membersRaw: string | null;
+  readonly ordersRaw: string | null;
 }
 
 /**
@@ -60,6 +75,18 @@ export class RepositoryRegistry {
   private static monthlyEmployeeWorkHoursRepository:
     | LocalStorageMonthlyEmployeeWorkHoursRepository
     | InMemoryMonthlyEmployeeWorkHoursRepository
+    | null = null;
+  private static partnerRepository:
+    | LocalStoragePartnerRepository
+    | InMemoryPartnerRepository
+    | null = null;
+  private static memberRepository:
+    | LocalStorageMemberRepository
+    | InMemoryMemberRepository
+    | null = null;
+  private static orderRepository:
+    | LocalStorageOrderRepository
+    | InMemoryOrderRepository
     | null = null;
 
   static getProjectRepository(): ProjectRepository {
@@ -112,6 +139,36 @@ export class RepositoryRegistry {
     return RepositoryRegistry.monthlyEmployeeWorkHoursRepository;
   }
 
+  static getPartnerRepository(): PartnerRepository {
+    if (!RepositoryRegistry.partnerRepository) {
+      RepositoryRegistry.partnerRepository =
+        RepositoryRegistry.backend === 'localStorage'
+          ? new LocalStoragePartnerRepository()
+          : new InMemoryPartnerRepository();
+    }
+    return RepositoryRegistry.partnerRepository;
+  }
+
+  static getMemberRepository(): MemberRepository {
+    if (!RepositoryRegistry.memberRepository) {
+      RepositoryRegistry.memberRepository =
+        RepositoryRegistry.backend === 'localStorage'
+          ? new LocalStorageMemberRepository()
+          : new InMemoryMemberRepository();
+    }
+    return RepositoryRegistry.memberRepository;
+  }
+
+  static getOrderRepository(): OrderRepository {
+    if (!RepositoryRegistry.orderRepository) {
+      RepositoryRegistry.orderRepository =
+        RepositoryRegistry.backend === 'localStorage'
+          ? new LocalStorageOrderRepository()
+          : new InMemoryOrderRepository();
+    }
+    return RepositoryRegistry.orderRepository;
+  }
+
   /** テスト用：すべてのリポジトリをインメモリ実装へ切り替える */
   static useInMemory(): void {
     RepositoryRegistry.backend = 'inMemory';
@@ -121,6 +178,9 @@ export class RepositoryRegistry {
     RepositoryRegistry.employeeHourlyRateRepository = new InMemoryEmployeeHourlyRateRepository();
     RepositoryRegistry.monthlyEmployeeWorkHoursRepository =
       new InMemoryMonthlyEmployeeWorkHoursRepository();
+    RepositoryRegistry.partnerRepository = new InMemoryPartnerRepository();
+    RepositoryRegistry.memberRepository = new InMemoryMemberRepository();
+    RepositoryRegistry.orderRepository = new InMemoryOrderRepository();
   }
 
   /** 本番・結合テスト用：すべてのリポジトリを LocalStorage 実装へ切り替える */
@@ -134,6 +194,9 @@ export class RepositoryRegistry {
     );
     RepositoryRegistry.monthlyEmployeeWorkHoursRepository =
       new LocalStorageMonthlyEmployeeWorkHoursRepository(storage);
+    RepositoryRegistry.partnerRepository = new LocalStoragePartnerRepository(storage);
+    RepositoryRegistry.memberRepository = new LocalStorageMemberRepository(storage);
+    RepositoryRegistry.orderRepository = new LocalStorageOrderRepository(storage);
   }
 
   /** テスト・デバッグ用：プロジェクト系の正本シードデータを投入する */
@@ -163,6 +226,21 @@ export class RepositoryRegistry {
     RepositoryRegistry.monthlyEmployeeWorkHoursRepository?.seed(workHours);
   }
 
+  /** テスト・デバッグ用：発注先系の正本シードデータを投入する */
+  static seedPartners(
+    partners: readonly PartnerProps[],
+    members: readonly MemberProps[] = [],
+    orders: readonly OrderProps[] = [],
+    lastSequence?: number,
+  ): void {
+    RepositoryRegistry.getPartnerRepository();
+    RepositoryRegistry.getMemberRepository();
+    RepositoryRegistry.getOrderRepository();
+    RepositoryRegistry.partnerRepository?.seed(partners, lastSequence);
+    RepositoryRegistry.memberRepository?.seed(members);
+    RepositoryRegistry.orderRepository?.seed(orders);
+  }
+
   /** テスト・デバッグ用：全リポジトリを 0 件・カウンタ 0 へ初期化する */
   static clearAll(): void {
     RepositoryRegistry.getProjectRepository();
@@ -170,11 +248,17 @@ export class RepositoryRegistry {
     RepositoryRegistry.getEmployeeRepository();
     RepositoryRegistry.getEmployeeHourlyRateRepository();
     RepositoryRegistry.getMonthlyEmployeeWorkHoursRepository();
+    RepositoryRegistry.getPartnerRepository();
+    RepositoryRegistry.getMemberRepository();
+    RepositoryRegistry.getOrderRepository();
     RepositoryRegistry.projectRepository?.clear();
     RepositoryRegistry.matterRepository?.clear();
     RepositoryRegistry.employeeRepository?.clear();
     RepositoryRegistry.employeeHourlyRateRepository?.clear();
     RepositoryRegistry.monthlyEmployeeWorkHoursRepository?.clear();
+    RepositoryRegistry.partnerRepository?.clear();
+    RepositoryRegistry.memberRepository?.clear();
+    RepositoryRegistry.orderRepository?.clear();
   }
 
   /** UI 通知用：Project ストレージ状態を取得する（後方互換エイリアス） */
@@ -200,16 +284,28 @@ export class RepositoryRegistry {
     return INITIAL_STORAGE_STATUS;
   }
 
-  /** テスト・Dev Portal 観測用：現在の Project 採番カウンタ値を取得する */
+  /** UI 通知用：Partner ストレージ状態を取得する */
+  static getPartnerStorageStatus(): StorageStatus {
+    RepositoryRegistry.getPartnerRepository();
+    if (RepositoryRegistry.partnerRepository instanceof LocalStoragePartnerRepository) {
+      return RepositoryRegistry.partnerRepository.getStorageStatus();
+    }
+    return INITIAL_STORAGE_STATUS;
+  }
+
   static getProjectLastSequence(): number {
     RepositoryRegistry.getProjectRepository();
     return RepositoryRegistry.projectRepository?.getLastSequence() ?? 0;
   }
 
-  /** テスト・Dev Portal 観測用：現在の Employee 採番カウンタ値を取得する */
   static getEmployeeLastSequence(): number {
     RepositoryRegistry.getEmployeeRepository();
     return RepositoryRegistry.employeeRepository?.getLastSequence() ?? 0;
+  }
+
+  static getPartnerLastSequence(): number {
+    RepositoryRegistry.getPartnerRepository();
+    return RepositoryRegistry.partnerRepository?.getLastSequence() ?? 0;
   }
 
   /** Dev Portal 観測用：LocalStorage の生保存内容を取得する */
@@ -219,6 +315,9 @@ export class RepositoryRegistry {
     RepositoryRegistry.getEmployeeRepository();
     RepositoryRegistry.getEmployeeHourlyRateRepository();
     RepositoryRegistry.getMonthlyEmployeeWorkHoursRepository();
+    RepositoryRegistry.getPartnerRepository();
+    RepositoryRegistry.getMemberRepository();
+    RepositoryRegistry.getOrderRepository();
     const projectsRaw =
       RepositoryRegistry.projectRepository instanceof LocalStorageProjectRepository
         ? RepositoryRegistry.projectRepository.readRawStorage()
@@ -241,12 +340,27 @@ export class RepositoryRegistry {
       LocalStorageMonthlyEmployeeWorkHoursRepository
         ? RepositoryRegistry.monthlyEmployeeWorkHoursRepository.readRawStorage()
         : null;
+    const partnersRaw =
+      RepositoryRegistry.partnerRepository instanceof LocalStoragePartnerRepository
+        ? RepositoryRegistry.partnerRepository.readRawStorage()
+        : null;
+    const membersRaw =
+      RepositoryRegistry.memberRepository instanceof LocalStorageMemberRepository
+        ? RepositoryRegistry.memberRepository.readRawStorage()
+        : null;
+    const ordersRaw =
+      RepositoryRegistry.orderRepository instanceof LocalStorageOrderRepository
+        ? RepositoryRegistry.orderRepository.readRawStorage()
+        : null;
     return {
       projectsRaw,
       mattersRaw,
       employeesRaw,
       employeeHourlyRatesRaw,
       monthlyEmployeeWorkHoursRaw,
+      partnersRaw,
+      membersRaw,
+      ordersRaw,
     };
   }
 }

@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { AppShell } from '../infrastructure/ui/AppShell';
 import { EmployeeForm } from '../infrastructure/ui/EmployeeForm';
+import { PartnerForm } from '../infrastructure/ui/PartnerForm';
 import { ProjectForm } from '../infrastructure/ui/ProjectForm';
 import { EmployeeManagementPlayground } from './EmployeeManagementPlayground';
+import { PartnerManagementPlayground } from './PartnerManagementPlayground';
 import { ProjectManagementPlayground } from './ProjectManagementPlayground';
 
 type DevRoute =
@@ -11,7 +13,9 @@ type DevRoute =
   | '001-project-management-ui'
   | '001-project-management-playground'
   | '002-employee-management-ui'
-  | '002-employee-management-playground';
+  | '002-employee-management-playground'
+  | '003-partner-management-ui'
+  | '003-partner-management-playground';
 
 /**
  * 開発専用ポータル（http://localhost:5173/）
@@ -76,6 +80,20 @@ export function DevPortalApp() {
         >
           S02 プレイグラウンド
         </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('003-partner-management-ui')}
+        >
+          S03 実画面
+        </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('003-partner-management-playground')}
+        >
+          S03 プレイグラウンド
+        </button>
       </nav>
 
       {route === 'portal' && (
@@ -124,6 +142,25 @@ export function DevPortalApp() {
                   </button>
                 </div>
               </li>
+              <li style={{ marginBottom: 14 }}>
+                <strong>003-partner-management（S03: 発注先管理）</strong>
+                <div className="pf-actions" style={{ marginTop: 6 }}>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-primary"
+                    onClick={() => setRoute('003-partner-management-ui')}
+                  >
+                    実画面を開く
+                  </button>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-secondary"
+                    onClick={() => setRoute('003-partner-management-playground')}
+                  >
+                    プレイグラウンドを開く
+                  </button>
+                </div>
+              </li>
             </ul>
           </section>
         </main>
@@ -134,6 +171,8 @@ export function DevPortalApp() {
       {route === '001-project-management-playground' && <ProjectManagementPlayground />}
       {route === '002-employee-management-ui' && <EmployeeForm />}
       {route === '002-employee-management-playground' && <EmployeeManagementPlayground />}
+      {route === '003-partner-management-ui' && <PartnerForm />}
+      {route === '003-partner-management-playground' && <PartnerManagementPlayground />}
     </div>
   );
 }

@@ -2,7 +2,10 @@ import type {
   EmployeeHourlyRateProps,
   EmployeeProps,
   MatterProps,
+  MemberProps,
   MonthlyEmployeeWorkHoursProps,
+  OrderProps,
+  PartnerProps,
   ProjectProps,
 } from '../../src/domain/models';
 
@@ -61,4 +64,28 @@ export const SEED_MONTHLY_EMPLOYEE_WORK_HOURS: readonly MonthlyEmployeeWorkHours
   { contractId: 'CN003', employeeId: 'EMP002', yearMonth: '2026-11-01', workHours: 60 },
   { contractId: 'CN003', employeeId: 'EMP002', yearMonth: '2026-12-01', workHours: 60 },
   { contractId: 'CN003', employeeId: 'EMP002', yearMonth: '2027-01-01', workHours: 60 },
+] as const;
+
+export const SEED_PARTNERS: readonly PartnerProps[] = [
+  { partnerId: 'BP001', partnerName: 'Ａソフトウェア' },
+  { partnerId: 'BP002', partnerName: 'Ｂエンジニアリング' },
+] as const;
+
+export const SEED_MEMBERS: readonly MemberProps[] = [
+  { memberId: 'MEM001', partnerId: 'BP001', memberName: '坂本龍馬' },
+  { memberId: 'MEM002', partnerId: 'BP001', memberName: '高杉晋作' },
+  { memberId: 'MEM003', partnerId: 'BP002', memberName: '西郷隆盛' },
+  { memberId: 'MEM004', partnerId: 'BP001', memberName: '武市半平太' },
+  { memberId: 'MEM005', partnerId: 'BP001', memberName: '岡田以蔵' },
+] as const;
+
+export const SEED_ORDERS: readonly OrderProps[] = [
+  { orderId: 'ORD001', contractId: 'CN001', partnerId: 'BP001', yearMonth: '2026-08-01' },
+  { orderId: 'ORD002', contractId: 'CN001', partnerId: 'BP001', yearMonth: '2026-09-01' },
+  { orderId: 'ORD003', contractId: 'CN002', partnerId: 'BP001', yearMonth: '2026-10-01' },
+  { orderId: 'ORD004', contractId: 'CN002', partnerId: 'BP001', yearMonth: '2026-11-01' },
+  { orderId: 'ORD005', contractId: 'CN003', partnerId: 'BP002', yearMonth: '2026-10-01' },
+  { orderId: 'ORD006', contractId: 'CN003', partnerId: 'BP002', yearMonth: '2026-11-01' },
+  { orderId: 'ORD007', contractId: 'CN003', partnerId: 'BP002', yearMonth: '2026-12-01' },
+  { orderId: 'ORD008', contractId: 'CN003', partnerId: 'BP002', yearMonth: '2027-01-01' },
 ] as const;

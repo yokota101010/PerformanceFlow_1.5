@@ -32,3 +32,21 @@ export interface MonthlyEmployeeWorkHoursProps {
   readonly yearMonth: string;
   readonly workHours: number;
 }
+
+export interface PartnerProps {
+  readonly partnerId: string;
+  readonly partnerName: string;
+}
+
+export interface MemberProps {
+  readonly memberId: string;
+  readonly partnerId: string;
+  readonly memberName: string;
+}
+
+export interface OrderProps {
+  readonly orderId: string;
+  readonly contractId: string;
+  readonly partnerId: string;
+  readonly yearMonth: string;
+}

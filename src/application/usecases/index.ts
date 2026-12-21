@@ -12,3 +12,10 @@ export type {
   UpdateEmployeeCommand,
 } from './EmployeeManagementUseCase';
 export type { EmployeeListQuery, SearchEmployeesCriteria } from './EmployeeListQuery';
+export type {
+  DeletePartnerCommand,
+  PartnerManagementUseCase,
+  RegisterPartnerCommand,
+  UpdatePartnerCommand,
+} from './PartnerManagementUseCase';
+export type { PartnerListQuery, SearchPartnersCriteria } from './PartnerListQuery';
