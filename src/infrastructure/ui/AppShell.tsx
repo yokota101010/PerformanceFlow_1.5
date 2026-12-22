@@ -3,8 +3,9 @@ import { EmployeeForm } from './EmployeeForm';
 import { MemberForm } from './MemberForm';
 import { PartnerForm } from './PartnerForm';
 import { ProjectForm } from './ProjectForm';
+import { QuarterForm } from './QuarterForm';
 
-export type ScreenId = 'S01' | 'S02' | 'S03' | 'S04';
+export type ScreenId = 'S01' | 'S02' | 'S03' | 'S04' | 'S05';
 
 interface ScreenDefinition {
   readonly id: ScreenId;
@@ -16,6 +17,7 @@ const SCREENS: readonly ScreenDefinition[] = [
   { id: 'S02', label: 'S02: 社員管理' },
   { id: 'S03', label: 'S03: 発注先管理' },
   { id: 'S04', label: 'S04: 要員管理' },
+  { id: 'S05', label: 'S05: 四半期区分マスタ管理' },
 ] as const;
 
 /**
@@ -52,6 +54,7 @@ export function AppShell() {
       {activeScreen === 'S02' && <EmployeeForm />}
       {activeScreen === 'S03' && <PartnerForm />}
       {activeScreen === 'S04' && <MemberForm />}
+      {activeScreen === 'S05' && <QuarterForm />}
     </div>
   );
 }

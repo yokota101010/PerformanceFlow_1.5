@@ -1,6 +1,7 @@
 export type {
   EmployeeHourlyRateProps,
   EmployeeProps,
+  HalfYearType,
   MatterProps,
   MemberMonthlyRateProps,
   MemberProps,
@@ -9,6 +10,8 @@ export type {
   OrderProps,
   PartnerProps,
   ProjectProps,
+  QuarterCode,
+  QuarterProps,
 } from './types';
 export { PROJECT_ERROR_CODES, ProjectDomainError } from './ProjectErrors';
 export type { ProjectErrorCode } from './ProjectErrors';
@@ -25,3 +28,7 @@ export { MEMBER_ERROR_CODES, MemberDomainError } from './MemberErrors';
 export type { MemberErrorCode } from './MemberErrors';
 export { MEMBER_CONSTRAINTS, Member } from './Member';
 export type { MemberDeletionReferences } from './Member';
+export { QUARTER_ERROR_CODES, QuarterDomainError } from './QuarterErrors';
+export type { QuarterErrorCode } from './QuarterErrors';
+export { DEFAULT_QUARTERS, QUARTER_CONSTRAINTS, Quarter } from './Quarter';
+export type { QuarterInput } from './Quarter';

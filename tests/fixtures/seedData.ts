@@ -9,6 +9,7 @@ import type {
   OrderProps,
   PartnerProps,
   ProjectProps,
+  QuarterProps,
 } from '../../src/domain/models';
 
 /**
@@ -126,4 +127,11 @@ export const SEED_ORDER_DETAILS: readonly OrderDetailProps[] = [
   { orderId: 'ORD006', memberId: 'MEM003', orderManMonths: 0.5 },
   { orderId: 'ORD007', memberId: 'MEM003', orderManMonths: 0.5 },
   { orderId: 'ORD008', memberId: 'MEM003', orderManMonths: 0.5 },
+] as const;
+
+export const SEED_QUARTERS: readonly QuarterProps[] = [
+  { quarterCode: '1Q', halfYearType: '上期', periodLabel: '`YYYY` 年4月 ～ `YYYY` 年6月' },
+  { quarterCode: '2Q', halfYearType: '上期', periodLabel: '`YYYY` 年7月 ～ `YYYY` 年9月' },
+  { quarterCode: '3Q', halfYearType: '下期', periodLabel: '`YYYY` 年10月 ～ `YYYY` 年12月' },
+  { quarterCode: '4Q', halfYearType: '下期', periodLabel: '`YYYY+1` 年1月 ～ `YYYY+1` 年3月' },
 ] as const;

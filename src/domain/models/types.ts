@@ -62,3 +62,13 @@ export interface OrderDetailProps {
   readonly memberId: string;
   readonly orderManMonths: number;
 }
+
+export type QuarterCode = '1Q' | '2Q' | '3Q' | '4Q';
+
+export type HalfYearType = '上期' | '下期';
+
+export interface QuarterProps {
+  readonly quarterCode: QuarterCode;
+  readonly halfYearType: HalfYearType;
+  readonly periodLabel: string;
+}

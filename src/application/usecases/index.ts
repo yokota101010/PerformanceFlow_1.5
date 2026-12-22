@@ -30,3 +30,10 @@ export type {
   MemberListQuery,
   SearchMembersCriteria,
 } from './MemberListQuery';
+export type {
+  DeleteQuarterCommand,
+  QuarterManagementUseCase,
+  RegisterQuarterCommand,
+  UpdateQuarterCommand,
+} from './QuarterManagementUseCase';
+export type { QuarterListQuery, SearchQuartersCriteria } from './QuarterListQuery';

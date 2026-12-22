@@ -8,3 +8,4 @@ export type { MemberRepository } from './MemberRepository';
 export type { OrderRepository } from './OrderRepository';
 export type { MemberMonthlyRateRepository } from './MemberMonthlyRateRepository';
 export type { OrderDetailRepository } from './OrderDetailRepository';
+export type { QuarterRepository } from './QuarterRepository';

@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   ORDERS: 'performanceflow:orders',
   MEMBER_MONTHLY_RATES: 'performanceflow:member-monthly-rates',
   ORDER_DETAILS: 'performanceflow:order-details',
+  QUARTERS: 'performanceflow:quarters',
 } as const;
 
 export const STORAGE_SCHEMA_VERSION = 1;

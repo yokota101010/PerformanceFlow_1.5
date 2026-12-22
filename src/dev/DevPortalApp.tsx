@@ -4,10 +4,12 @@ import { EmployeeForm } from '../infrastructure/ui/EmployeeForm';
 import { MemberForm } from '../infrastructure/ui/MemberForm';
 import { PartnerForm } from '../infrastructure/ui/PartnerForm';
 import { ProjectForm } from '../infrastructure/ui/ProjectForm';
+import { QuarterForm } from '../infrastructure/ui/QuarterForm';
 import { EmployeeManagementPlayground } from './EmployeeManagementPlayground';
 import { MemberManagementPlayground } from './MemberManagementPlayground';
 import { PartnerManagementPlayground } from './PartnerManagementPlayground';
 import { ProjectManagementPlayground } from './ProjectManagementPlayground';
+import { QuarterManagementPlayground } from './QuarterManagementPlayground';
 
 type DevRoute =
   | 'portal'
@@ -19,7 +21,9 @@ type DevRoute =
   | '003-partner-management-ui'
   | '003-partner-management-playground'
   | '004-member-management-ui'
-  | '004-member-management-playground';
+  | '004-member-management-playground'
+  | '005-quarter-management-ui'
+  | '005-quarter-management-playground';
 
 /**
  * 開発専用ポータル（http://localhost:5173/）
@@ -112,6 +116,20 @@ export function DevPortalApp() {
         >
           S04 プレイグラウンド
         </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('005-quarter-management-ui')}
+        >
+          S05 実画面
+        </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('005-quarter-management-playground')}
+        >
+          S05 プレイグラウンド
+        </button>
       </nav>
 
       {route === 'portal' && (
@@ -198,6 +216,25 @@ export function DevPortalApp() {
                   </button>
                 </div>
               </li>
+              <li style={{ marginBottom: 14 }}>
+                <strong>005-quarter-management（S05: 四半期区分マスタ管理）</strong>
+                <div className="pf-actions" style={{ marginTop: 6 }}>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-primary"
+                    onClick={() => setRoute('005-quarter-management-ui')}
+                  >
+                    実画面を開く
+                  </button>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-secondary"
+                    onClick={() => setRoute('005-quarter-management-playground')}
+                  >
+                    プレイグラウンドを開く
+                  </button>
+                </div>
+              </li>
             </ul>
           </section>
         </main>
@@ -212,6 +249,8 @@ export function DevPortalApp() {
       {route === '003-partner-management-playground' && <PartnerManagementPlayground />}
       {route === '004-member-management-ui' && <MemberForm />}
       {route === '004-member-management-playground' && <MemberManagementPlayground />}
+      {route === '005-quarter-management-ui' && <QuarterForm />}
+      {route === '005-quarter-management-playground' && <QuarterManagementPlayground />}
     </div>
   );
 }

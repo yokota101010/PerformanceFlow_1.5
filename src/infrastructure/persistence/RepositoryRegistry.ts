@@ -9,6 +9,7 @@ import type {
   OrderProps,
   PartnerProps,
   ProjectProps,
+  QuarterProps,
 } from '../../domain/models';
 import type {
   EmployeeHourlyRateRepository,
@@ -21,6 +22,7 @@ import type {
   OrderRepository,
   PartnerRepository,
   ProjectRepository,
+  QuarterRepository,
 } from '../../domain/repositories';
 import { InMemoryEmployeeHourlyRateRepository } from './InMemoryEmployeeHourlyRateRepository';
 import { InMemoryEmployeeRepository } from './InMemoryEmployeeRepository';
@@ -32,6 +34,7 @@ import { InMemoryOrderDetailRepository } from './InMemoryOrderDetailRepository';
 import { InMemoryOrderRepository } from './InMemoryOrderRepository';
 import { InMemoryPartnerRepository } from './InMemoryPartnerRepository';
 import { InMemoryProjectRepository } from './InMemoryProjectRepository';
+import { InMemoryQuarterRepository } from './InMemoryQuarterRepository';
 import { LocalStorageEmployeeHourlyRateRepository } from './LocalStorageEmployeeHourlyRateRepository';
 import { LocalStorageEmployeeRepository } from './LocalStorageEmployeeRepository';
 import { LocalStorageMatterRepository } from './LocalStorageMatterRepository';
@@ -42,6 +45,7 @@ import { LocalStorageOrderDetailRepository } from './LocalStorageOrderDetailRepo
 import { LocalStorageOrderRepository } from './LocalStorageOrderRepository';
 import { LocalStoragePartnerRepository } from './LocalStoragePartnerRepository';
 import { LocalStorageProjectRepository } from './LocalStorageProjectRepository';
+import { LocalStorageQuarterRepository } from './LocalStorageQuarterRepository';
 import { INITIAL_STORAGE_STATUS } from './StorageStatus';
 import type { StorageStatus } from './StorageStatus';
 
@@ -58,6 +62,7 @@ export interface LocalStorageSnapshot {
   readonly ordersRaw: string | null;
   readonly memberMonthlyRatesRaw: string | null;
   readonly orderDetailsRaw: string | null;
+  readonly quartersRaw: string | null;
 }
 
 /**
@@ -105,6 +110,10 @@ export class RepositoryRegistry {
   private static orderDetailRepository:
     | LocalStorageOrderDetailRepository
     | InMemoryOrderDetailRepository
+    | null = null;
+  private static quarterRepository:
+    | LocalStorageQuarterRepository
+    | InMemoryQuarterRepository
     | null = null;
 
   static getProjectRepository(): ProjectRepository {
@@ -207,6 +216,16 @@ export class RepositoryRegistry {
     return RepositoryRegistry.orderDetailRepository;
   }
 
+  static getQuarterRepository(): QuarterRepository {
+    if (!RepositoryRegistry.quarterRepository) {
+      RepositoryRegistry.quarterRepository =
+        RepositoryRegistry.backend === 'localStorage'
+          ? new LocalStorageQuarterRepository()
+          : new InMemoryQuarterRepository();
+    }
+    return RepositoryRegistry.quarterRepository;
+  }
+
   /** テスト用：すべてのリポジトリをインメモリ実装へ切り替える */
   static useInMemory(): void {
     RepositoryRegistry.backend = 'inMemory';
@@ -221,6 +240,7 @@ export class RepositoryRegistry {
     RepositoryRegistry.orderRepository = new InMemoryOrderRepository();
     RepositoryRegistry.memberMonthlyRateRepository = new InMemoryMemberMonthlyRateRepository();
     RepositoryRegistry.orderDetailRepository = new InMemoryOrderDetailRepository();
+    RepositoryRegistry.quarterRepository = new InMemoryQuarterRepository();
   }
 
   /** 本番・結合テスト用：すべてのリポジトリを LocalStorage 実装へ切り替える */
@@ -241,6 +261,7 @@ export class RepositoryRegistry {
       storage,
     );
     RepositoryRegistry.orderDetailRepository = new LocalStorageOrderDetailRepository(storage);
+    RepositoryRegistry.quarterRepository = new LocalStorageQuarterRepository(storage);
   }
 
   /** テスト・デバッグ用：プロジェクト系の正本シードデータを投入する */
@@ -303,6 +324,12 @@ export class RepositoryRegistry {
     RepositoryRegistry.orderDetailRepository?.seed(orderDetails);
   }
 
+  /** テスト・デバッグ用：四半期区分マスタのシードデータを投入する */
+  static seedQuarters(quarters: readonly QuarterProps[]): void {
+    RepositoryRegistry.getQuarterRepository();
+    RepositoryRegistry.quarterRepository?.seed(quarters);
+  }
+
   /** テスト・デバッグ用：全リポジトリを 0 件・カウンタ 0 へ初期化する */
   static clearAll(): void {
     RepositoryRegistry.getProjectRepository();
@@ -315,6 +342,7 @@ export class RepositoryRegistry {
     RepositoryRegistry.getOrderRepository();
     RepositoryRegistry.getMemberMonthlyRateRepository();
     RepositoryRegistry.getOrderDetailRepository();
+    RepositoryRegistry.getQuarterRepository();
     RepositoryRegistry.projectRepository?.clear();
     RepositoryRegistry.matterRepository?.clear();
     RepositoryRegistry.employeeRepository?.clear();
@@ -325,6 +353,7 @@ export class RepositoryRegistry {
     RepositoryRegistry.orderRepository?.clear();
     RepositoryRegistry.memberMonthlyRateRepository?.clear();
     RepositoryRegistry.orderDetailRepository?.clear();
+    RepositoryRegistry.quarterRepository?.clear();
   }
 
   /** UI 通知用：Project ストレージ状態を取得する（後方互換エイリアス） */
@@ -368,6 +397,15 @@ export class RepositoryRegistry {
     return INITIAL_STORAGE_STATUS;
   }
 
+  /** UI 通知用：Quarter ストレージ状態を取得する */
+  static getQuarterStorageStatus(): StorageStatus {
+    RepositoryRegistry.getQuarterRepository();
+    if (RepositoryRegistry.quarterRepository instanceof LocalStorageQuarterRepository) {
+      return RepositoryRegistry.quarterRepository.getStorageStatus();
+    }
+    return INITIAL_STORAGE_STATUS;
+  }
+
   static getProjectLastSequence(): number {
     RepositoryRegistry.getProjectRepository();
     return RepositoryRegistry.projectRepository?.getLastSequence() ?? 0;
@@ -400,6 +438,7 @@ export class RepositoryRegistry {
     RepositoryRegistry.getOrderRepository();
     RepositoryRegistry.getMemberMonthlyRateRepository();
     RepositoryRegistry.getOrderDetailRepository();
+    RepositoryRegistry.getQuarterRepository();
     const projectsRaw =
       RepositoryRegistry.projectRepository instanceof LocalStorageProjectRepository
         ? RepositoryRegistry.projectRepository.readRawStorage()
@@ -443,6 +482,10 @@ export class RepositoryRegistry {
       RepositoryRegistry.orderDetailRepository instanceof LocalStorageOrderDetailRepository
         ? RepositoryRegistry.orderDetailRepository.readRawStorage()
         : null;
+    const quartersRaw =
+      RepositoryRegistry.quarterRepository instanceof LocalStorageQuarterRepository
+        ? RepositoryRegistry.quarterRepository.readRawStorage()
+        : null;
     return {
       projectsRaw,
       mattersRaw,
@@ -454,6 +497,7 @@ export class RepositoryRegistry {
       ordersRaw,
       memberMonthlyRatesRaw,
       orderDetailsRaw,
+      quartersRaw,
     };
   }
 }
