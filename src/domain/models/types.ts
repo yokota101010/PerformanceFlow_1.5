@@ -50,3 +50,15 @@ export interface OrderProps {
   readonly partnerId: string;
   readonly yearMonth: string;
 }
+
+export interface MemberMonthlyRateProps {
+  readonly memberId: string;
+  readonly startMonth: string;
+  readonly monthlyRate: number;
+}
+
+export interface OrderDetailProps {
+  readonly orderId: string;
+  readonly memberId: string;
+  readonly orderManMonths: number;
+}

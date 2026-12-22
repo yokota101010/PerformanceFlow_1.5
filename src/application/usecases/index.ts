@@ -19,3 +19,14 @@ export type {
   UpdatePartnerCommand,
 } from './PartnerManagementUseCase';
 export type { PartnerListQuery, SearchPartnersCriteria } from './PartnerListQuery';
+export type {
+  DeleteMemberCommand,
+  MemberManagementUseCase,
+  RegisterMemberCommand,
+  UpdateMemberCommand,
+} from './MemberManagementUseCase';
+export type {
+  MemberListItem,
+  MemberListQuery,
+  SearchMembersCriteria,
+} from './MemberListQuery';

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { AppShell } from '../infrastructure/ui/AppShell';
 import { EmployeeForm } from '../infrastructure/ui/EmployeeForm';
+import { MemberForm } from '../infrastructure/ui/MemberForm';
 import { PartnerForm } from '../infrastructure/ui/PartnerForm';
 import { ProjectForm } from '../infrastructure/ui/ProjectForm';
 import { EmployeeManagementPlayground } from './EmployeeManagementPlayground';
+import { MemberManagementPlayground } from './MemberManagementPlayground';
 import { PartnerManagementPlayground } from './PartnerManagementPlayground';
 import { ProjectManagementPlayground } from './ProjectManagementPlayground';
 
@@ -15,7 +17,9 @@ type DevRoute =
   | '002-employee-management-ui'
   | '002-employee-management-playground'
   | '003-partner-management-ui'
-  | '003-partner-management-playground';
+  | '003-partner-management-playground'
+  | '004-member-management-ui'
+  | '004-member-management-playground';
 
 /**
  * 開発専用ポータル（http://localhost:5173/）
@@ -94,6 +98,20 @@ export function DevPortalApp() {
         >
           S03 プレイグラウンド
         </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('004-member-management-ui')}
+        >
+          S04 実画面
+        </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('004-member-management-playground')}
+        >
+          S04 プレイグラウンド
+        </button>
       </nav>
 
       {route === 'portal' && (
@@ -161,6 +179,25 @@ export function DevPortalApp() {
                   </button>
                 </div>
               </li>
+              <li style={{ marginBottom: 14 }}>
+                <strong>004-member-management（S04: 要員管理）</strong>
+                <div className="pf-actions" style={{ marginTop: 6 }}>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-primary"
+                    onClick={() => setRoute('004-member-management-ui')}
+                  >
+                    実画面を開く
+                  </button>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-secondary"
+                    onClick={() => setRoute('004-member-management-playground')}
+                  >
+                    プレイグラウンドを開く
+                  </button>
+                </div>
+              </li>
             </ul>
           </section>
         </main>
@@ -173,6 +210,8 @@ export function DevPortalApp() {
       {route === '002-employee-management-playground' && <EmployeeManagementPlayground />}
       {route === '003-partner-management-ui' && <PartnerForm />}
       {route === '003-partner-management-playground' && <PartnerManagementPlayground />}
+      {route === '004-member-management-ui' && <MemberForm />}
+      {route === '004-member-management-playground' && <MemberManagementPlayground />}
     </div>
   );
 }

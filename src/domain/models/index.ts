@@ -2,8 +2,10 @@ export type {
   EmployeeHourlyRateProps,
   EmployeeProps,
   MatterProps,
+  MemberMonthlyRateProps,
   MemberProps,
   MonthlyEmployeeWorkHoursProps,
+  OrderDetailProps,
   OrderProps,
   PartnerProps,
   ProjectProps,
@@ -19,3 +21,7 @@ export { PARTNER_ERROR_CODES, PartnerDomainError } from './PartnerErrors';
 export type { PartnerErrorCode } from './PartnerErrors';
 export { PARTNER_CONSTRAINTS, Partner } from './Partner';
 export type { PartnerDeletionReferences } from './Partner';
+export { MEMBER_ERROR_CODES, MemberDomainError } from './MemberErrors';
+export type { MemberErrorCode } from './MemberErrors';
+export { MEMBER_CONSTRAINTS, Member } from './Member';
+export type { MemberDeletionReferences } from './Member';
