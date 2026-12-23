@@ -10,6 +10,7 @@ import type {
   PartnerProps,
   ProjectProps,
   QuarterProps,
+  ResolvedEmployeeHourlyRate,
 } from '../../src/domain/models';
 
 /**
@@ -56,6 +57,16 @@ export const SEED_EMPLOYEE_HOURLY_RATES: readonly EmployeeHourlyRateProps[] = [
   { employeeId: 'EMP001', startMonth: '2026-10-01', hourlyRate: 11000 },
   { employeeId: 'EMP002', startMonth: '2026-04-01', hourlyRate: 10000 },
   { employeeId: 'EMP002', startMonth: '2026-10-01', hourlyRate: 11000 },
+] as const;
+
+/**
+ * 論理従属 `終了年月日`（effectiveEndDate）のアサーション検証用期待値（非永続化・正本 Seed Data 準拠）
+ */
+export const EXPECTED_EMPLOYEE_HOURLY_RATE_END_DATES: readonly ResolvedEmployeeHourlyRate[] = [
+  { employeeId: 'EMP001', startMonth: '2026-04-01', hourlyRate: 10000, effectiveEndDate: '2026-09-30' },
+  { employeeId: 'EMP001', startMonth: '2026-10-01', hourlyRate: 11000, effectiveEndDate: '9999-12-31' },
+  { employeeId: 'EMP002', startMonth: '2026-04-01', hourlyRate: 10000, effectiveEndDate: '2026-09-30' },
+  { employeeId: 'EMP002', startMonth: '2026-10-01', hourlyRate: 11000, effectiveEndDate: '9999-12-31' },
 ] as const;
 
 export const SEED_MONTHLY_EMPLOYEE_WORK_HOURS: readonly MonthlyEmployeeWorkHoursProps[] = [

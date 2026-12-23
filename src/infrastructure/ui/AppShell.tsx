@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { EmployeeForm } from './EmployeeForm';
+import { EmployeeHourlyRateForm } from './EmployeeHourlyRateForm';
 import { MemberForm } from './MemberForm';
 import { PartnerForm } from './PartnerForm';
 import { ProjectForm } from './ProjectForm';
 import { QuarterForm } from './QuarterForm';
 
-export type ScreenId = 'S01' | 'S02' | 'S03' | 'S04' | 'S05';
+export type ScreenId = 'S01' | 'S02' | 'S03' | 'S04' | 'S05' | 'S06';
 
 interface ScreenDefinition {
   readonly id: ScreenId;
@@ -18,6 +19,7 @@ const SCREENS: readonly ScreenDefinition[] = [
   { id: 'S03', label: 'S03: 発注先管理' },
   { id: 'S04', label: 'S04: 要員管理' },
   { id: 'S05', label: 'S05: 四半期区分マスタ管理' },
+  { id: 'S06', label: 'S06: 社員時間単価管理' },
 ] as const;
 
 /**
@@ -55,6 +57,7 @@ export function AppShell() {
       {activeScreen === 'S03' && <PartnerForm />}
       {activeScreen === 'S04' && <MemberForm />}
       {activeScreen === 'S05' && <QuarterForm />}
+      {activeScreen === 'S06' && <EmployeeHourlyRateForm />}
     </div>
   );
 }

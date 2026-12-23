@@ -127,7 +127,7 @@ flowchart LR
 | `S03` | 発注先管理 | Cmd | | | **CRUD** | R(検証) | | | | | | R(検証) | | | |
 | `S04` | 要員管理 | Cmd | | | R | **CRUD** | | | R(検証) | | | | R(検証) | | |
 | `S05` | 四半期区分マスタ管理 | Cmd | | | | | **CRUD** | | | | | | | | |
-| `S06` | 社員時間単価管理 | Cmd | | R | | | | **CRUD** | | | | | | | |
+| `S06` | 社員時間単価管理 | Cmd | | R | | | | **CRUD** | | | | | | R(検証) | |
 | `S07` | 要員別月単価管理 | Cmd | | | | R | | | **CRUD** | | | | | | |
 | `S08` | 案件管理 | Cmd | R | | | | | | | **CRUD** | R(検証) | | | | |
 | `S09` | 案件明細管理 | Cmd | R | | | | | R | R | R | **CRUD** | R | R | R | R |
@@ -177,7 +177,7 @@ flowchart LR
 | `注文明細` の所属会社一致（`要員.所属会社ID = 発注.発注先ID`）および `発注工数` 範囲（0〜1・小数1桁） | `S11` | `Order`, `Member`, `OrderDetail` | `OrderDetail.validateMemberPartner(member, order)` |
 | `その他経費.発生日` の契約期間内制約（`案件明細.開始日 ≦ 発生日 ≦ 案件明細.終了日`） | `S13` | `Contract`, `OtherExpense` | `OtherExpense.validateWithinContractPeriod(contract)` |
 | `月別案件明細原価.年月` の契約期間月制約（`案件明細.開始日`の月 ≦ `年月` ≦ `案件明細.終了日`の月） | `S10`, `S12`, `S18` | `Contract`, `Order`, `MonthlyEmployeeWorkHours` | `ContractCostPeriodDomainService`（または各エンティティの期間月検証メソッド） |
-| 単価履歴の有効期間解決（`effectiveStartMonth`, `effectiveEndDate`, 適用単価） | `S06`, `S07`, `S11`, `S12`, `S14`, `S15`, `S18`, `S19` | `EmployeeHourlyRate` / `MemberMonthlyRate` | `EffectiveRateDomainService`（または各単価履歴エンティティの静的解決メソッド） |
+| 単価履歴の有効期間解決（`effectiveStartMonth`, `effectiveEndDate`, 適用単価）および適用期間内実績あり時の削除保護 | `S06`, `S07`, `S11`, `S12`, `S14`, `S15`, `S18`, `S19` | `EmployeeHourlyRate` / `MemberMonthlyRate` / `MonthlyEmployeeWorkHours` | `EffectiveRateDomainService`（または各単価履歴エンティティの静的解決・削除検証メソッド） |
 | 月別案件明細原価・会計年度・四半期区分の算出 | `S18`, `S19`, `S09` | `Order`, `OrderDetail`, `MonthlyEmployeeWorkHours`, `OtherExpense`, 単価履歴 | `ContractCostCalculationDomainService` |
 | 四半期別案件明細業績（進行基準売上・粗利・粗利率）の算出 | `S19`, `S09` | `Contract`, `MonthlyContractCost`（算出結果） | `ContractPerformanceDomainService` |
 

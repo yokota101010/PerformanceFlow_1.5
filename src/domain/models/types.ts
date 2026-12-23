@@ -26,6 +26,11 @@ export interface EmployeeHourlyRateProps {
   readonly hourlyRate: number;
 }
 
+/** 論理従属 effectiveEndDate をオンデマンド算出したドメイン解決結果（非永続化） */
+export interface ResolvedEmployeeHourlyRate extends EmployeeHourlyRateProps {
+  readonly effectiveEndDate: string;
+}
+
 export interface MonthlyEmployeeWorkHoursProps {
   readonly contractId: string;
   readonly employeeId: string;

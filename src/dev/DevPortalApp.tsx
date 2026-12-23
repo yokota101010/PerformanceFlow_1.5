@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { AppShell } from '../infrastructure/ui/AppShell';
 import { EmployeeForm } from '../infrastructure/ui/EmployeeForm';
+import { EmployeeHourlyRateForm } from '../infrastructure/ui/EmployeeHourlyRateForm';
 import { MemberForm } from '../infrastructure/ui/MemberForm';
 import { PartnerForm } from '../infrastructure/ui/PartnerForm';
 import { ProjectForm } from '../infrastructure/ui/ProjectForm';
 import { QuarterForm } from '../infrastructure/ui/QuarterForm';
+import { EmployeeHourlyRatePlayground } from './EmployeeHourlyRatePlayground';
 import { EmployeeManagementPlayground } from './EmployeeManagementPlayground';
 import { MemberManagementPlayground } from './MemberManagementPlayground';
 import { PartnerManagementPlayground } from './PartnerManagementPlayground';
@@ -23,7 +25,9 @@ type DevRoute =
   | '004-member-management-ui'
   | '004-member-management-playground'
   | '005-quarter-management-ui'
-  | '005-quarter-management-playground';
+  | '005-quarter-management-playground'
+  | '006-employee-hourly-rate-ui'
+  | '006-employee-hourly-rate-playground';
 
 /**
  * 開発専用ポータル（http://localhost:5173/）
@@ -130,6 +134,20 @@ export function DevPortalApp() {
         >
           S05 プレイグラウンド
         </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('006-employee-hourly-rate-ui')}
+        >
+          S06 実画面
+        </button>
+        <button
+          type="button"
+          className="pf-btn pf-btn-secondary"
+          onClick={() => setRoute('006-employee-hourly-rate-playground')}
+        >
+          S06 プレイグラウンド
+        </button>
       </nav>
 
       {route === 'portal' && (
@@ -235,6 +253,25 @@ export function DevPortalApp() {
                   </button>
                 </div>
               </li>
+              <li style={{ marginBottom: 14 }}>
+                <strong>006-employee-hourly-rate（S06: 社員時間単価管理）</strong>
+                <div className="pf-actions" style={{ marginTop: 6 }}>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-primary"
+                    onClick={() => setRoute('006-employee-hourly-rate-ui')}
+                  >
+                    実画面を開く
+                  </button>
+                  <button
+                    type="button"
+                    className="pf-btn pf-btn-secondary"
+                    onClick={() => setRoute('006-employee-hourly-rate-playground')}
+                  >
+                    プレイグラウンドを開く
+                  </button>
+                </div>
+              </li>
             </ul>
           </section>
         </main>
@@ -251,6 +288,8 @@ export function DevPortalApp() {
       {route === '004-member-management-playground' && <MemberManagementPlayground />}
       {route === '005-quarter-management-ui' && <QuarterForm />}
       {route === '005-quarter-management-playground' && <QuarterManagementPlayground />}
+      {route === '006-employee-hourly-rate-ui' && <EmployeeHourlyRateForm />}
+      {route === '006-employee-hourly-rate-playground' && <EmployeeHourlyRatePlayground />}
     </div>
   );
 }

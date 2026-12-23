@@ -37,3 +37,14 @@ export type {
   UpdateQuarterCommand,
 } from './QuarterManagementUseCase';
 export type { QuarterListQuery, SearchQuartersCriteria } from './QuarterListQuery';
+export type {
+  DeleteEmployeeHourlyRateCommand,
+  EmployeeHourlyRateUseCase,
+  RegisterEmployeeHourlyRateCommand,
+  UpdateEmployeeHourlyRateCommand,
+} from './EmployeeHourlyRateUseCase';
+export type {
+  EmployeeHourlyRateListItem,
+  EmployeeHourlyRateQuery,
+  SearchEmployeeHourlyRatesCriteria,
+} from './EmployeeHourlyRateQuery';

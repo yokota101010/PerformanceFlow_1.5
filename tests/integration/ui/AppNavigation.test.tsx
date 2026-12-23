@@ -9,7 +9,7 @@ describe('AppShell 本番共通上部ナビゲーション', () => {
     RepositoryRegistry.useInMemory();
   });
 
-  it('初回表示は S01（プロジェクト管理）で、S02〜S05 と往復切替できる', async () => {
+  it('初回表示は S01（プロジェクト管理）で、S02〜S06 と往復切替できる', async () => {
     const user = userEvent.setup();
     render(<AppShell />);
 
@@ -50,6 +50,16 @@ describe('AppShell 本番共通上部ナビゲーション', () => {
       await screen.findByRole('heading', { name: 'S05: 四半期区分マスタ管理' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'S05: 四半期区分マスタ管理' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+
+    // S06 へ切替
+    await user.click(screen.getByRole('button', { name: 'S06: 社員時間単価管理' }));
+    expect(
+      await screen.findByRole('heading', { name: 'S06: 社員時間単価管理' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'S06: 社員時間単価管理' })).toHaveAttribute(
       'aria-current',
       'page',
     );

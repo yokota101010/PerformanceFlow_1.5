@@ -406,6 +406,18 @@ export class RepositoryRegistry {
     return INITIAL_STORAGE_STATUS;
   }
 
+  /** UI 通知用：EmployeeHourlyRate ストレージ状態を取得する */
+  static getEmployeeHourlyRateStorageStatus(): StorageStatus {
+    RepositoryRegistry.getEmployeeHourlyRateRepository();
+    if (
+      RepositoryRegistry.employeeHourlyRateRepository instanceof
+      LocalStorageEmployeeHourlyRateRepository
+    ) {
+      return RepositoryRegistry.employeeHourlyRateRepository.getStorageStatus();
+    }
+    return INITIAL_STORAGE_STATUS;
+  }
+
   static getProjectLastSequence(): number {
     RepositoryRegistry.getProjectRepository();
     return RepositoryRegistry.projectRepository?.getLastSequence() ?? 0;

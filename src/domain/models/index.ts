@@ -12,6 +12,7 @@ export type {
   ProjectProps,
   QuarterCode,
   QuarterProps,
+  ResolvedEmployeeHourlyRate,
 } from './types';
 export { PROJECT_ERROR_CODES, ProjectDomainError } from './ProjectErrors';
 export type { ProjectErrorCode } from './ProjectErrors';
@@ -32,3 +33,12 @@ export { QUARTER_ERROR_CODES, QuarterDomainError } from './QuarterErrors';
 export type { QuarterErrorCode } from './QuarterErrors';
 export { DEFAULT_QUARTERS, QUARTER_CONSTRAINTS, Quarter } from './Quarter';
 export type { QuarterInput } from './Quarter';
+export {
+  EMPLOYEE_HOURLY_RATE_ERROR_CODES,
+  EmployeeHourlyRateDomainError,
+} from './EmployeeHourlyRateErrors';
+export type { EmployeeHourlyRateErrorCode } from './EmployeeHourlyRateErrors';
+export {
+  EMPLOYEE_HOURLY_RATE_CONSTRAINTS,
+  EmployeeHourlyRate,
+} from './EmployeeHourlyRate';
